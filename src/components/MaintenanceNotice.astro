@@ -1,0 +1,141 @@
+<div
+  class="maintenance-notice"
+  id="maintenance-notice"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="maintenance-notice-title"
+  aria-describedby="maintenance-notice-description"
+>
+  <div class="maintenance-notice__panel">
+    <p class="maintenance-notice__eyebrow">NOTICE</p>
+    <h2 class="maintenance-notice__title" id="maintenance-notice-title">活動休止中</h2>
+    <p class="maintenance-notice__description" id="maintenance-notice-description">
+      現在、活動を休止しております。<br />
+      ご不便をおかけしますが、ご了承ください。
+    </p>
+    <button class="maintenance-notice__button" id="maintenance-notice-close" type="button">
+      確認しました
+    </button>
+  </div>
+</div>
+
+<style>
+  .maintenance-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgb(0 0 0 / 68%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .maintenance-notice.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .maintenance-notice__panel {
+    width: min(100%, 460px);
+    box-sizing: border-box;
+    padding: 48px 36px 40px;
+    border-radius: 16px;
+    background: #fff;
+    color: #222;
+    text-align: center;
+    box-shadow: 0 18px 60px rgb(0 0 0 / 20%);
+  }
+
+  .maintenance-notice__eyebrow {
+    margin: 0 0 12px;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .maintenance-notice__title {
+    margin: 0;
+    font-size: clamp(25px, 5vw, 32px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .maintenance-notice__description {
+    margin: 22px 0 30px;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .maintenance-notice__button {
+    display: inline-flex;
+    min-width: 190px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .maintenance-notice__button:hover {
+    background: #555;
+    transform: translateY(-2px);
+  }
+
+  .maintenance-notice__button:focus-visible {
+    outline: 3px solid #7aa7ff;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 480px) {
+    .maintenance-notice__panel {
+      padding: 40px 22px 32px;
+    }
+
+    .maintenance-notice__description {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<script>
+  const notice = document.querySelector<HTMLElement>('#maintenance-notice');
+  const closeButton = document.querySelector<HTMLButtonElement>('#maintenance-notice-close');
+  const storageKey = 'portfolio-maintenance-notice-acknowledged';
+
+  if (notice && closeButton) {
+    try {
+      if (window.localStorage.getItem(storageKey) === 'true') {
+        notice.classList.add('is-hidden');
+      } else {
+        document.body.style.overflow = 'hidden';
+      }
+    } catch {
+      document.body.style.overflow = 'hidden';
+    }
+
+    closeButton.addEventListener('click', () => {
+      notice.classList.add('is-hidden');
+      document.body.style.overflow = '';
+
+      try {
+        window.localStorage.setItem(storageKey, 'true');
+      } catch {
+        // localStorageが利用できない環境でも、ボタン操作で閉じられるようにする
+      }
+    });
+  }
+</script>
