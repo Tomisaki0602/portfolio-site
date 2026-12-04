@@ -114,28 +114,26 @@
 <script>
   const notice = document.querySelector<HTMLElement>('#maintenance-notice');
   const closeButton = document.querySelector<HTMLButtonElement>('#maintenance-notice-close');
-  const storageKey = 'portfolio-maintenance-notice-acknowledged';
+
+  const showNotice = () => {
+    if (!notice) return;
+    notice.classList.remove('is-hidden');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const hideNotice = () => {
+    if (!notice) return;
+    notice.classList.add('is-hidden');
+    document.body.style.overflow = '';
+  };
 
   if (notice && closeButton) {
-    try {
-      if (window.localStorage.getItem(storageKey) === 'true') {
-        notice.classList.add('is-hidden');
-      } else {
-        document.body.style.overflow = 'hidden';
-      }
-    } catch {
-      document.body.style.overflow = 'hidden';
-    }
+    // localStorageなどに確認状態を保存せず、ページを開くたびに表示する
+    showNotice();
 
-    closeButton.addEventListener('click', () => {
-      notice.classList.add('is-hidden');
-      document.body.style.overflow = '';
+    closeButton.addEventListener('click', hideNotice);
 
-      try {
-        window.localStorage.setItem(storageKey, 'true');
-      } catch {
-        // localStorageが利用できない環境でも、ボタン操作で閉じられるようにする
-      }
-    });
+    // ブラウザの戻る／進むでページが復元された場合も再表示する
+    window.addEventListener('pageshow', showNotice);
   }
 </script>
